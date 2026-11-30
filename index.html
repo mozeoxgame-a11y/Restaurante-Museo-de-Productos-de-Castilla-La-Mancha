@@ -3,8 +3,31 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta name="theme-color" content="#f7f2e8">
   <meta name="description" content="Restaurante-Museo-de-Productos-de-Castilla-La-Mancha en Toledo">
+  <meta name="application-name" content="Restaurante Museo de Productos de Castilla-La Mancha">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Restaurante Museo">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+
   <title>Restaurante-Museo-de-Productos-de-Castilla-La-Mancha</title>
+
+  <link rel="manifest" href="./manifest.json">
+  <link
+    rel="icon"
+    type="image/png"
+    href="https://raw.githubusercontent.com/mozeoxgame-a11y/Restaurante-Museo-de-Productos-de-Castilla-La-Mancha/1065bd8ff735e6e17771781e524923dff800efc8/file_0000000056f081f4beaa43f27997c34f.png"
+  >
+  <link
+    rel="shortcut icon"
+    type="image/png"
+    href="https://raw.githubusercontent.com/mozeoxgame-a11y/Restaurante-Museo-de-Productos-de-Castilla-La-Mancha/1065bd8ff735e6e17771781e524923dff800efc8/file_0000000056f081f4beaa43f27997c34f.png"
+  >
+  <link
+    rel="apple-touch-icon"
+    href="https://raw.githubusercontent.com/mozeoxgame-a11y/Restaurante-Museo-de-Productos-de-Castilla-La-Mancha/1065bd8ff735e6e17771781e524923dff800efc8/file_0000000056f081f4beaa43f27997c34f.png"
+  >
 
   <style>
     :root {
@@ -25,6 +48,7 @@
 
     * { box-sizing:border-box; }
     html { scroll-behavior:smooth; scroll-padding-top:88px; }
+
     body {
       margin:0;
       background:var(--cream);
@@ -32,6 +56,7 @@
       font-family:var(--sans);
       line-height:1.65;
     }
+
     a { color:inherit; text-decoration:none; }
     button, input, select { font:inherit; }
     button { cursor:pointer; }
@@ -48,18 +73,22 @@
       letter-spacing:.16em;
       text-transform:uppercase;
     }
+
     .eyebrow::before {
       content:"";
       width:25px;
       height:1px;
       background:var(--gold);
     }
+
     .section-heading { max-width:680px; margin-bottom:38px; }
+
     .section-heading h2 {
       margin:12px 0 14px;
       font:500 clamp(2.2rem,5vw,3.65rem)/1.08 var(--serif);
       letter-spacing:-.035em;
     }
+
     .section-heading p { color:var(--muted); margin:0; }
     .center-heading { text-align:center; margin-inline:auto; }
     .center-heading .eyebrow { justify-content:center; }
@@ -74,6 +103,7 @@
       border-bottom:1px solid rgba(95,78,50,.1);
       backdrop-filter:blur(14px);
     }
+
     .nav-wrap {
       height:100%;
       display:flex;
@@ -81,33 +111,39 @@
       justify-content:space-between;
       gap:20px;
     }
+
     .brand { display:flex; align-items:center; gap:11px; }
+
+    /* Logo de imagen en la cabecera */
     .brand-mark {
-      display:grid;
-      place-items:center;
+      display:block;
       width:42px;
       height:42px;
+      object-fit:cover;
       border:1px solid var(--gold);
       border-radius:50%;
-      color:var(--terracotta);
-      font:1.15rem var(--serif);
     }
+
     .brand-name { font:600 1rem/1.1 var(--serif); }
+
     .brand-name small {
       display:block;
       color:var(--muted);
       margin-top:3px;
       font:700 .58rem var(--sans);
     }
+
     .nav-links { display:flex; align-items:center; gap:21px; }
+
     .nav-links a {
       font-size:.79rem;
       font-weight:800;
       color:#514e43;
     }
-    .nav-links a:hover { color:var(--terracotta); }
 
+    .nav-links a:hover { color:var(--terracotta); }
     .nav-actions { display:flex; align-items:center; gap:8px; }
+
     .language-switch {
       display:flex;
       gap:3px;
@@ -115,6 +151,7 @@
       border:1px solid var(--line);
       border-radius:30px;
     }
+
     .language-switch button {
       border:0;
       border-radius:30px;
@@ -124,10 +161,9 @@
       font-size:.68rem;
       font-weight:800;
     }
-    .language-switch button.active {
-      background:var(--olive);
-      color:white;
-    }
+
+    .language-switch button.active { background:var(--olive); color:white; }
+
     .menu-toggle {
       display:none;
       height:42px;
@@ -150,10 +186,12 @@
       font-weight:800;
       transition:.2s;
     }
+
     .btn:hover {
       transform:translateY(-3px);
       box-shadow:0 10px 24px rgba(59,43,26,.16);
     }
+
     .btn-primary { background:var(--terracotta); color:white; }
     .btn-dark { background:var(--olive); color:white; }
     .btn-nav { min-height:40px; padding:9px 14px; font-size:.75rem; }
@@ -173,11 +211,9 @@
       text-align:center;
       color:#74684f;
     }
-    .placeholder-inner {
-      display:grid;
-      justify-items:center;
-      gap:8px;
-    }
+
+    .placeholder-inner { display:grid; justify-items:center; gap:8px; }
+
     .camera-mark {
       width:32px;
       height:24px;
@@ -185,6 +221,7 @@
       border-radius:4px;
       position:relative;
     }
+
     .camera-mark::before {
       content:"";
       position:absolute;
@@ -196,6 +233,7 @@
       border-bottom:0;
       border-radius:3px 3px 0 0;
     }
+
     .camera-mark::after {
       content:"";
       position:absolute;
@@ -207,15 +245,18 @@
       border:2px solid currentColor;
       border-radius:50%;
     }
+
     .photo-placeholder strong {
       max-width:310px;
       font:600 1rem/1.35 var(--serif);
     }
+
     .photo-placeholder small {
       font-size:.68rem;
       letter-spacing:.08em;
       text-transform:uppercase;
     }
+
     .photo-large { min-height:425px; border-radius:18px; }
     .photo-small { min-height:108px; padding:10px; }
     .photo-small strong { font-size:.76rem; }
@@ -228,29 +269,30 @@
         radial-gradient(ellipse at 85% 22%,rgba(197,161,91,.15),transparent 33%),
         linear-gradient(120deg,#f7f2e8,#f5eddf 62%,#eee4d1);
     }
+
     .hero-grid {
       display:grid;
       grid-template-columns:1fr 1.05fr;
       gap:56px;
       align-items:center;
     }
+
     .hero h1 {
       margin:17px 0;
       font:500 clamp(3rem,6vw,5.3rem)/.98 var(--serif);
       letter-spacing:-.055em;
     }
+
     .hero h1 span { color:var(--terracotta); font-style:italic; }
+
     .hero-copy>p {
       max-width:470px;
       color:var(--muted);
       font-size:1.05rem;
     }
-    .hero-buttons {
-      display:flex;
-      flex-wrap:wrap;
-      gap:12px;
-      margin-top:27px;
-    }
+
+    .hero-buttons { display:flex; flex-wrap:wrap; gap:12px; margin-top:27px; }
+
     .hero-note {
       display:flex;
       align-items:center;
@@ -259,9 +301,11 @@
       color:var(--muted);
       font-size:.78rem;
     }
+
     .hero-note .line { width:38px; height:1px; background:var(--gold); }
     .hero-photo { position:relative; }
     .hero-photo .photo-placeholder { box-shadow:var(--shadow); }
+
     .hero-photo-tag {
       position:absolute;
       left:-20px;
@@ -272,6 +316,7 @@
       box-shadow:var(--shadow);
       font:600 .9rem var(--serif);
     }
+
     .hero-photo-tag small {
       display:block;
       color:var(--muted);
@@ -283,6 +328,7 @@
     /* Datos */
     .quick-facts { background:var(--olive); color:white; }
     .facts-grid { display:grid; grid-template-columns:repeat(4,1fr); }
+
     .fact {
       display:flex;
       align-items:center;
@@ -290,7 +336,9 @@
       padding:22px 18px;
       border-right:1px solid rgba(255,255,255,.17);
     }
+
     .fact:last-child { border-right:0; }
+
     .fact-mark {
       display:grid;
       place-items:center;
@@ -300,6 +348,7 @@
       border-radius:50%;
       color:#efd697;
     }
+
     .fact strong { display:block; font:600 .98rem var(--serif); }
     .fact small { display:block; color:rgba(255,255,255,.72); font-size:.7rem; }
 
@@ -310,6 +359,7 @@
       gap:46px;
       align-items:center;
     }
+
     .daily-card {
       padding:clamp(24px,4vw,42px);
       background:var(--paper);
@@ -317,6 +367,7 @@
       border-radius:22px;
       box-shadow:var(--shadow);
     }
+
     .daily-top {
       display:flex;
       justify-content:space-between;
@@ -325,13 +376,11 @@
       padding-bottom:21px;
       border-bottom:1px solid var(--line);
     }
+
     .daily-top h3 { margin:0; font:500 1.85rem var(--serif); }
-    .price {
-      color:var(--terracotta);
-      font:600 1.75rem var(--serif);
-      white-space:nowrap;
-    }
+    .price { color:var(--terracotta); font:600 1.75rem var(--serif); white-space:nowrap; }
     .dish-group { padding:17px 0 0; }
+
     .dish-group h4 {
       margin:0 0 5px;
       color:var(--olive);
@@ -339,19 +388,15 @@
       letter-spacing:.12em;
       text-transform:uppercase;
     }
+
     .dish-group p { margin:0; color:var(--muted); font-size:.87rem; }
     .daily-foot { margin-top:22px; color:var(--muted); font-size:.75rem; }
     .daily-photo .photo-placeholder { min-height:460px; }
 
     /* Carta */
     .menu-section { background:#f0e9dc; }
-    .menu-tabs {
-      display:flex;
-      flex-wrap:wrap;
-      justify-content:center;
-      gap:9px;
-      margin-bottom:30px;
-    }
+    .menu-tabs { display:flex; flex-wrap:wrap; justify-content:center; gap:9px; margin-bottom:30px; }
+
     .tab-button {
       border:1px solid #d6cbb9;
       border-radius:50px;
@@ -361,27 +406,23 @@
       font-size:.78rem;
       font-weight:800;
     }
-    .tab-button.active {
-      background:var(--olive);
-      color:white;
-      border-color:var(--olive);
-    }
+
+    .tab-button.active { background:var(--olive); color:white; border-color:var(--olive); }
     .menu-panel { display:none; }
     .menu-panel.active { display:block; animation:fadeIn .3s ease; }
-    .dish-grid {
-      display:grid;
-      grid-template-columns:repeat(3,1fr);
-      gap:18px;
-    }
+    .dish-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+
     .dish-card {
       padding:13px;
       background:var(--paper);
       border:1px solid var(--line);
       border-radius:14px;
     }
+
     .dish-card h3 { margin:14px 0 4px; font:600 1.15rem var(--serif); }
     .dish-card p { margin:0; color:var(--muted); font-size:.78rem; }
     .tags { display:flex; flex-wrap:wrap; gap:6px; margin-top:12px; }
+
     .tag {
       padding:4px 8px;
       border-radius:30px;
@@ -390,24 +431,30 @@
       font-size:.62rem;
       font-weight:800;
     }
+
     .tag.local { background:#f1e4ce; color:#866330; }
     .tag.kids { background:#f4e3df; color:#98503e; }
 
     /* Terraza e historia */
     .terrace-section { background:var(--olive); color:white; }
+
     .terrace-grid {
       display:grid;
       grid-template-columns:.9fr 1.1fr;
       gap:54px;
       align-items:center;
     }
+
     .terrace-section .eyebrow { color:#e2c784; }
+
     .terrace-section h2,
     .story-section h2 {
       margin:12px 0 16px;
       font:500 clamp(2.3rem,4.5vw,3.5rem)/1.08 var(--serif);
     }
+
     .terrace-section p { color:rgba(255,255,255,.78); }
+
     .terrace-note {
       margin-top:23px;
       padding-left:16px;
@@ -415,35 +462,34 @@
       color:#f1dfb8;
       font:italic 1.05rem var(--serif);
     }
+
     .story-section { background:var(--paper); }
+
     .story-grid {
       display:grid;
       grid-template-columns:1fr 1fr;
       gap:42px;
       align-items:center;
     }
+
     .story-copy p { color:var(--muted); }
-    .story-photos {
-      display:grid;
-      grid-template-columns:1fr 1fr;
-      gap:14px;
-    }
-    .story-photos .photo-placeholder:first-child {
-      grid-column:span 2;
-      min-height:235px;
-    }
+    .story-photos { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+    .story-photos .photo-placeholder:first-child { grid-column:span 2; min-height:235px; }
     .story-photos .photo-placeholder { min-height:165px; }
 
     /* Opiniones */
     .reviews-row { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+
     .review-card {
       padding:26px;
       background:var(--paper);
       border:1px solid var(--line);
       border-radius:15px;
     }
+
     .review-quote { color:var(--gold); font:2.8rem/.7 var(--serif); }
     .review-card p { color:#5f5b50; font:italic 1.05rem/1.5 var(--serif); }
+
     .review-label {
       color:var(--muted);
       font-size:.69rem;
@@ -454,42 +500,36 @@
 
     /* Galería */
     .gallery-section { background:#f0e9dc; }
-    .gallery-grid {
-      display:grid;
-      grid-template-columns:repeat(3,1fr);
-      gap:14px;
-    }
+    .gallery-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
     .gallery-grid .photo-placeholder { min-height:220px; }
-    .gallery-grid .photo-placeholder:first-child {
-      grid-row:span 2;
-      min-height:454px;
-    }
+    .gallery-grid .photo-placeholder:first-child { grid-row:span 2; min-height:454px; }
     .gallery-grid .photo-placeholder:nth-child(4) { grid-column:span 2; }
 
     /* Reservas */
     .booking-section { background:var(--terracotta-dark); color:white; }
+
     .booking-grid {
       display:grid;
       grid-template-columns:.85fr 1.15fr;
       gap:48px;
       align-items:center;
     }
+
     .booking-section .eyebrow { color:#ead29a; }
+
     .booking-section h2 {
       margin:12px 0 15px;
       font:500 clamp(2.4rem,5vw,3.8rem)/1.05 var(--serif);
     }
+
     .booking-section p { color:rgba(255,255,255,.78); }
-    .booking-form {
-      padding:27px;
-      background:var(--paper);
-      color:var(--ink);
-      border-radius:16px;
-    }
+    .booking-form { padding:27px; background:var(--paper); color:var(--ink); border-radius:16px; }
     .form-grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
     .field { display:grid; gap:6px; }
     .field.full { grid-column:1/-1; }
+
     .field label { color:#5e594d; font-size:.72rem; font-weight:800; }
+
     .field input,
     .field select {
       width:100%;
@@ -500,6 +540,7 @@
       background:#fffefa;
       color:var(--ink);
     }
+
     .booking-form .btn { width:100%; margin-top:17px; }
     .form-hint { margin:11px 0 0; color:var(--muted)!important; font-size:.69rem; }
 
@@ -510,8 +551,10 @@
       gap:42px;
       align-items:center;
     }
+
     .location-details { display:grid; gap:17px; margin:25px 0; }
     .location-item { display:flex; gap:13px; }
+
     .location-symbol {
       display:grid;
       place-items:center;
@@ -523,6 +566,7 @@
       color:var(--terracotta);
       font-size:.8rem;
     }
+
     .location-item strong { display:block; font-size:.82rem; }
     .location-item small { color:var(--muted); }
     .location-buttons { display:flex; flex-wrap:wrap; gap:10px; }
@@ -532,6 +576,7 @@
     .faq-section { background:#f0e9dc; }
     .faq-list { max-width:820px; margin-inline:auto; }
     details { border-bottom:1px solid #d8cdbb; }
+
     summary {
       position:relative;
       padding:19px 36px 19px 0;
@@ -539,7 +584,9 @@
       cursor:pointer;
       list-style:none;
     }
+
     summary::-webkit-details-marker { display:none; }
+
     summary::after {
       content:"+";
       position:absolute;
@@ -548,7 +595,9 @@
       color:var(--terracotta);
       font:1.5rem var(--sans);
     }
+
     details[open] summary::after { content:"−"; }
+
     details p {
       margin:0;
       padding:0 30px 20px 0;
@@ -558,14 +607,17 @@
 
     /* QR y pie */
     .qr-band { padding:35px 0; background:#e6dece; }
+
     .qr-inner {
       display:flex;
       align-items:center;
       justify-content:space-between;
       gap:24px;
     }
+
     .qr-copy h3 { margin:0 0 5px; font:600 1.4rem var(--serif); }
     .qr-copy p { margin:0; color:var(--muted); font-size:.82rem; }
+
     .qr-placeholder {
       display:grid;
       place-items:center;
@@ -579,20 +631,17 @@
       font-size:.72rem;
       font-weight:800;
     }
-    .qr-grid {
-      width:38px;
-      height:38px;
-      margin:0 auto 7px;
-      border:4px solid #71684f;
-    }
 
+    .qr-grid { width:38px; height:38px; margin:0 auto 7px; border:4px solid #71684f; }
     footer { padding:30px 0; background:#292d24; color:white; }
+
     .footer-inner {
       display:flex;
       align-items:center;
       justify-content:space-between;
       gap:20px;
     }
+
     footer p { margin:3px 0; color:rgba(255,255,255,.68); font-size:.75rem; }
     .footer-title { font:600 1.1rem var(--serif); }
     .demo-note { color:#e0c47e!important; }
@@ -605,6 +654,7 @@
       display:grid;
       gap:9px;
     }
+
     .float-btn {
       display:grid;
       place-items:center;
@@ -616,15 +666,11 @@
       box-shadow:0 8px 20px rgba(0,0,0,.2);
       font-weight:800;
     }
+
     .float-whatsapp { background:#238b58; }
     .float-top { background:var(--terracotta); }
     .mobile-contact { display:none; }
-
-    .reveal {
-      opacity:0;
-      transform:translateY(22px);
-      transition:opacity .65s ease,transform .65s ease;
-    }
+    .reveal { opacity:0; transform:translateY(22px); transition:opacity .65s ease,transform .65s ease; }
     .reveal.visible { opacity:1; transform:none; }
 
     @keyframes fadeIn {
@@ -648,6 +694,7 @@
       .brand-mark { width:38px; height:38px; }
       .menu-toggle { display:grid; place-items:center; }
       .nav-actions { margin-left:auto; }
+
       .nav-links {
         position:absolute;
         top:69px;
@@ -659,16 +706,19 @@
         border-bottom:1px solid var(--line);
         box-shadow:0 14px 20px rgba(0,0,0,.08);
       }
+
       .nav-links.open { display:grid; }
       .nav-links a { padding:8px 4px; font-size:.88rem; }
-
       .hero { padding:114px 0 58px; }
+
       .hero-grid,
       .daily-grid,
       .terrace-grid,
       .story-grid,
       .booking-grid,
-      .location-grid { grid-template-columns:1fr; }
+      .location-grid {
+        grid-template-columns:1fr;
+      }
 
       .hero h1 { font-size:clamp(3rem,13vw,4.35rem); }
       .hero-photo-tag { left:10px; bottom:12px; }
@@ -676,21 +726,21 @@
       .facts-grid { grid-template-columns:1fr 1fr; }
       .fact { padding:17px 10px; border-bottom:1px solid rgba(255,255,255,.17); }
       .fact:nth-child(2) { border-right:0; }
-      .dish-photo .photo-placeholder,
       .daily-photo .photo-placeholder { min-height:300px; }
-
       .dish-grid { grid-template-columns:1fr 1fr; }
       .reviews-row { grid-template-columns:1fr; }
       .gallery-grid { grid-template-columns:1fr 1fr; }
+
       .gallery-grid .photo-placeholder,
       .gallery-grid .photo-placeholder:first-child {
         min-height:185px;
         grid-row:auto;
       }
+
       .gallery-grid .photo-placeholder:nth-child(4) { grid-column:auto; }
       .location-photo .photo-placeholder { min-height:280px; }
-
       .floating-actions { display:none; }
+
       .mobile-contact {
         position:fixed;
         z-index:18;
@@ -704,6 +754,7 @@
         background:rgba(247,242,232,.96);
         border-top:1px solid var(--line);
       }
+
       .mobile-contact .btn { min-height:44px; padding:9px; }
       body { padding-bottom:66px; }
       .footer-inner { align-items:flex-start; flex-direction:column; }
@@ -725,17 +776,21 @@
         animation-duration:.01ms!important;
         transition-duration:.01ms!important;
       }
+
       .reveal { opacity:1; transform:none; }
     }
   </style>
 </head>
 
 <body>
-  <!-- Cambia el nombre del restaurante aquí -->
   <header class="site-header">
     <div class="container nav-wrap">
-      <a class="brand" href="#inicio">
-        <span class="brand-mark">M</span>
+      <a class="brand" href="#inicio" aria-label="Restaurante Museo, inicio">
+        <img
+          class="brand-mark"
+          src="https://raw.githubusercontent.com/mozeoxgame-a11y/Restaurante-Museo-de-Productos-de-Castilla-La-Mancha/1065bd8ff735e6e17771781e524923dff800efc8/file_0000000056f081f4beaa43f27997c34f.png"
+          alt=""
+        >
         <span class="brand-name">
           Restaurante-Museo
           <small>Productos-de-Castilla-La-Mancha</small>
@@ -763,7 +818,6 @@
   </header>
 
   <main>
-    <!-- Portada -->
     <section class="hero" id="inicio">
       <div class="container hero-grid">
         <div class="hero-copy reveal">
@@ -803,7 +857,6 @@
       </div>
     </section>
 
-    <!-- Datos destacados -->
     <section class="quick-facts">
       <div class="container facts-grid">
         <div class="fact">
@@ -837,7 +890,6 @@
       </div>
     </section>
 
-    <!-- Menú del día -->
     <section class="section" id="menu-dia">
       <div class="container daily-grid">
         <div class="daily-card reveal">
@@ -875,15 +927,12 @@
       </div>
     </section>
 
-    <!-- Carta -->
     <section class="section menu-section" id="carta">
       <div class="container">
         <div class="section-heading center-heading reveal">
           <span class="eyebrow" data-i18n="menuEyebrow">Tradición para compartir</span>
           <h2 data-i18n="menuTitle">Una carta con raíces</h2>
-          <p data-i18n="menuIntro">
-            Selección de platos de ejemplo inspirados en la cocina manchega.
-          </p>
+          <p data-i18n="menuIntro">Selección de platos de ejemplo inspirados en la cocina manchega.</p>
         </div>
 
         <div class="menu-tabs" role="tablist">
@@ -902,17 +951,12 @@
               <p data-i18n="descCheese">Selección de queso de la región, servido para compartir.</p>
               <div class="tags"><span class="tag local" data-i18n="tagLocal">Producto local</span></div>
             </article>
-
             <article class="dish-card">
               <div class="photo-placeholder photo-small"><div class="placeholder-inner"><span class="camera-mark"></span><strong>Foto: pisto manchego</strong></div></div>
               <h3 data-i18n="dishPisto">Pisto manchego</h3>
               <p data-i18n="descPisto">Verduras de temporada cocinadas al estilo tradicional.</p>
-              <div class="tags">
-                <span class="tag" data-i18n="tagGluten">Sin gluten</span>
-                <span class="tag local" data-i18n="tagLocal">Producto local</span>
-              </div>
+              <div class="tags"><span class="tag" data-i18n="tagGluten">Sin gluten</span><span class="tag local" data-i18n="tagLocal">Producto local</span></div>
             </article>
-
             <article class="dish-card">
               <div class="photo-placeholder photo-small"><div class="placeholder-inner"><span class="camera-mark"></span><strong>Foto: gazpacho manchego</strong></div></div>
               <h3 data-i18n="dishGazpacho">Gazpacho manchego</h3>
@@ -930,14 +974,12 @@
               <p data-i18n="descOxtail">Guiso lento con salsa casera. Plato de ejemplo.</p>
               <div class="tags"><span class="tag kids" data-i18n="tagKids">Apto para niños</span></div>
             </article>
-
             <article class="dish-card">
               <div class="photo-placeholder photo-small"><div class="placeholder-inner"><span class="camera-mark"></span><strong>Foto: asado tradicional</strong></div></div>
               <h3 data-i18n="dishRoast">Asado tradicional</h3>
               <p data-i18n="descRoast">Receta de ejemplo con guarnición de temporada.</p>
               <div class="tags"><span class="tag local" data-i18n="tagLocal">Producto local</span></div>
             </article>
-
             <article class="dish-card">
               <div class="photo-placeholder photo-small"><div class="placeholder-inner"><span class="camera-mark"></span><strong>Foto: carrillada guisada</strong></div></div>
               <h3 data-i18n="dishCheeks">Carrillada guisada</h3>
@@ -955,14 +997,12 @@
               <p data-i18n="descMigas">Receta popular preparada al estilo de la casa.</p>
               <div class="tags"><span class="tag local" data-i18n="tagLocal">Producto local</span></div>
             </article>
-
             <article class="dish-card">
               <div class="photo-placeholder photo-small"><div class="placeholder-inner"><span class="camera-mark"></span><strong>Foto: gazpacho manchego</strong></div></div>
               <h3 data-i18n="dishGazpacho">Gazpacho manchego</h3>
               <p data-i18n="descGazpacho">Un clásico de la cocina tradicional manchega.</p>
               <div class="tags"><span class="tag local" data-i18n="tagLocal">Producto local</span></div>
             </article>
-
             <article class="dish-card">
               <div class="photo-placeholder photo-small"><div class="placeholder-inner"><span class="camera-mark"></span><strong>Foto: plato de queso manchego</strong></div></div>
               <h3 data-i18n="dishCheese">Queso manchego</h3>
@@ -980,14 +1020,12 @@
               <p data-i18n="descMazapan">Dulce tradicional para terminar la comida.</p>
               <div class="tags"><span class="tag local" data-i18n="tagLocal">Producto local</span></div>
             </article>
-
             <article class="dish-card">
               <div class="photo-placeholder photo-small"><div class="placeholder-inner"><span class="camera-mark"></span><strong>Foto: postre casero</strong></div></div>
               <h3 data-i18n="dishSweet">Postre casero</h3>
               <p data-i18n="descSweet">Receta de temporada. Ejemplo pendiente de confirmar.</p>
               <div class="tags"><span class="tag kids" data-i18n="tagKids">Apto para niños</span></div>
             </article>
-
             <article class="dish-card">
               <div class="photo-placeholder photo-small"><div class="placeholder-inner"><span class="camera-mark"></span><strong>Foto: fruta de temporada</strong></div></div>
               <h3 data-i18n="dishFruit">Fruta de temporada</h3>
@@ -1005,14 +1043,12 @@
               <p data-i18n="descWine">Selección de ejemplo pendiente de confirmar.</p>
               <div class="tags"><span class="tag local" data-i18n="tagLocal">Producto local</span></div>
             </article>
-
             <article class="dish-card">
               <div class="photo-placeholder photo-small"><div class="placeholder-inner"><span class="camera-mark"></span><strong>Foto: bebida refrescante</strong></div></div>
               <h3 data-i18n="dishDrinks">Refrescos y agua</h3>
               <p data-i18n="descDrinks">Consulta en el restaurante las opciones disponibles.</p>
               <div class="tags"><span class="tag kids" data-i18n="tagKids">Apto para niños</span></div>
             </article>
-
             <article class="dish-card">
               <div class="photo-placeholder photo-small"><div class="placeholder-inner"><span class="camera-mark"></span><strong>Foto: café servido en mesa</strong></div></div>
               <h3 data-i18n="dishCoffee">Café e infusiones</h3>
@@ -1023,7 +1059,6 @@
       </div>
     </section>
 
-    <!-- Terraza -->
     <section class="section terrace-section" id="terraza">
       <div class="container terrace-grid">
         <div class="reveal">
@@ -1050,7 +1085,6 @@
       </div>
     </section>
 
-    <!-- Historia -->
     <section class="section story-section" id="historia">
       <div class="container story-grid">
         <div class="story-copy reveal">
@@ -1067,28 +1101,18 @@
 
         <div class="story-photos reveal">
           <div class="photo-placeholder">
-            <div class="placeholder-inner">
-              <span class="camera-mark"></span>
-              <strong>Foto: interior del museo</strong>
-            </div>
+            <div class="placeholder-inner"><span class="camera-mark"></span><strong>Foto: interior del museo</strong></div>
           </div>
           <div class="photo-placeholder">
-            <div class="placeholder-inner">
-              <span class="camera-mark"></span>
-              <strong>Foto: productos de la tierra: queso, vino, aceite</strong>
-            </div>
+            <div class="placeholder-inner"><span class="camera-mark"></span><strong>Foto: productos de la tierra: queso, vino, aceite</strong></div>
           </div>
           <div class="photo-placeholder">
-            <div class="placeholder-inner">
-              <span class="camera-mark"></span>
-              <strong>Foto: detalle de la decoración tradicional</strong>
-            </div>
+            <div class="placeholder-inner"><span class="camera-mark"></span><strong>Foto: detalle de la decoración tradicional</strong></div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Opiniones -->
     <section class="section">
       <div class="container">
         <div class="section-heading center-heading reveal">
@@ -1101,12 +1125,11 @@
           <article class="review-card reveal">
             <div class="review-quote">“</div>
             <p data-i18n="reviewExample">Opinión de ejemplo (sustituir por reseñas reales de Google)</p>
-            <span class="review-label" data-i18n="exampleReviewLabel">Texto de ejemplo · sin autor</span>
-          </article>
+            <span class="review-label" data-i18n="exampleReviewLabel">Texto de ejemplo · sin autorarticle>
           <article class="review-card reveal">
             <div class="review-quote">“</div>
             <p data-i18n="reviewExample">Opinión de ejemplo (sustituir por reseñas reales de Google)</p>
-            <span class="review-label" data-i18n="exampleReviewLabel">Texto de ejemplo · sin autor</span>
+            <review-label" data-i18n="exampleReviewLabel">Texto de ejemplo · sin autor</span>
           </article>
           <article class="review-card reveal">
             <div class="review-quote">“</div>
@@ -1117,7 +1140,6 @@
       </div>
     </section>
 
-    <!-- Galería -->
     <section class="section gallery-section" id="galeria">
       <div class="container">
         <div class="section-heading reveal">
@@ -1136,7 +1158,6 @@
       </div>
     </section>
 
-    <!-- Reservas -->
     <section class="section booking-section" id="reservas">
       <div class="container booking-grid">
         <div class="reveal">
@@ -1148,7 +1169,6 @@
           </p>
         </div>
 
-        <!-- Cambia WHATSAPP_NUMBER en el JavaScript -->
         <form class="booking-form reveal" id="bookingForm">
           <div class="form-grid">
             <div class="field full">
@@ -1170,116 +1190,41 @@
               <label for="people" data-i18n="labelPeople">Personas</label>
               <select id="people" name="people" required>
                 <option value="" data-i18n="choosePeople">Selecciona el número de personas</option>
-                <option>1</option>
-                <option>2</option>
-                <option>3</option>
-                <option>4</option>
-                <option>5</option>
-                <option>6+</option>
+                <option>1</option><option>2</option><option>3</option>
+                <option>4</option><option>5</option><option>6+</option>
               </select>
             </div>
           </div>
 
-          <button class="btn btn-primary" type="submit" data-i18n="sendWhatsApp">
-            Solicitar por WhatsApp
-          </button>
-          <p class="form-hint" data-i18n="bookingDisclaimer">
-            Teléfono de ejemplo. Cambiar por el número real antes de publicar.
+          <button class="btn btn-primary" type="submit" data-i18n="sendWhatsApp">Solicitar publicar.
           </p>
         </form>
       </div>
     </section>
 
-    <!-- Ubicación -->
     <section class="section" id="ubicacion">
       <div class="container location-grid">
         <div class="reveal">
           <span class="eyebrow" data-i18n="locationEyebrow">Ven a visitarnos</span>
           <h2 style="font:500 clamp(2.3rem,4.5vw,3.4rem)/1.08 var(--serif);margin:12px 0" data-i18n="locationTitle">
             En el corazón histórico de Toledo
-          </h2>
-
-          <div class="location-details">
-            <div class="location-item">
-              <span class="location-symbol">D</span>
-              <div>
-                <strong data-i18n="addressLabel">Dirección</strong>
-                <small>Puerta del Cambrón, 10, Toledo</small>
-              </div>
-            </div>
-
-            <div class="location-item">
-              <span class="location-symbol">H</span>
-              <div>
-                <strong data-i18n="hoursLabel">Horario de ejemplo</strong>
-                <small data-i18n="hoursExample">Lunes a domingo · horario por confirmar</small>
-              </div>
-            </div>
-
-            <div class="location-item">
-              <span class="location-symbol">A</span>
-              <div>
-                <strong data-i18n="openLabel">Estado actual</strong>
-                <small id="openStatusDetail">Consultando horario</small>
-              </div>
-            </div>
-          </div>
-
-          <div class="location-buttons">
-            <a class="btn btn-dark" href="https://www.google.com/maps/search/?api=1&query=Puerta+del+Cambr%C3%B3n+10+Toledo" target="_blank" rel="noopener" data-i18n="directions">Cómo llegar</a>
+-i18n="directions">Cómo llegar</a>
             <a class="btn btn-primary" href="#reservas" data-i18n="bookNow">Reservar mesa</a>
           </div>
         </div>
 
         <div class="location-photo reveal">
           <div class="photo-placeholder">
-            <div class="placeholder-inner">
-              <span class="camera-mark"></span>
-              <strong data-i18n="phMap">Foto: mapa o entrada del restaurante</strong>
-              <small>Espacio reservado para fotografía</small>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Preguntas frecuentes -->
-    <section class="section faq-section">
-      <div class="container">
-        <div class="section-heading center-heading reveal">
-          <span class="eyebrow" data-i18n="faqEyebrow">Te ayudamos a planificar</span>
-          <h2 data-i18n="faqTitle">Preguntas frecuentes</h2>
-        </div>
-
-        <div class="faq-list reveal">
-          <details>
-            <summary data-i18n="faqGlutenQ">¿Hay opciones sin gluten?</summary>
-            <p data-i18n="faqGlutenA">
-              La disponibilidad debe confirmarse directamente con el restaurante.
-              Comunica alergias o intolerancias antes de pedir.
-            </p>
+           A">Consulta con el restaurante las opciones disponibles para familias y cualquier necesidad especial.</p>
           </details>
-
-          <details>
-            <summary data-i18n="faqKidsQ">¿Aceptan niños?</summary>
-            <p data-i18n="faqKidsA">
-              Consulta con el restaurante las opciones disponibles para familias
-              y cualquier necesidad especial.
-            </p>
-          </details>
-
           <details>
             <summary data-i18n="faqTerraceQ">¿Se puede reservar terraza?</summary>
-            <p data-i18n="faqTerraceA">
-              La disponibilidad puede variar. Indica tu preferencia en la solicitud
-              y espera la confirmación del restaurante.
-            </p>
+            <p data-i18n="faqTerraceA">La disponibilidad puede variar. Indica tu preferencia en la solicitud y espera la confirmación del restaurante.</p>
           </details>
         </div>
       </div>
     </section>
 
-    <!-- Código QR -->
     <section class="qr-band">
       <div class="container qr-inner">
         <div class="qr-copy">
@@ -1287,12 +1232,8 @@
           <h3 data-i18n="qrTitle">Carta digital</h3>
           <p data-i18n="qrText">Recuadro de ejemplo para añadir aquí el QR definitivo.</p>
         </div>
-
         <div class="qr-placeholder" aria-label="QR de ejemplo">
-          <div>
-            <div class="qr-grid"></div>
-            <span data-i18n="qrLabel">QR de la carta</span>
-          </div>
+          <div><div class="qr-grid"></div><span data-i18n="qrLabel">QR de la carta</span></div>
         </div>
       </div>
     </section>
@@ -1308,30 +1249,19 @@
     </div>
   </footer>
 
-  <!-- Botones móviles fijos -->
   <div class="mobile-contact" aria-label="Contacto rápido">
     <a class="btn btn-dark" href="tel:+34600000000" data-i18n="call">Llamar</a>
     <a class="btn btn-primary" href="https://wa.me/34600000000" target="_blank" rel="noopener">WhatsApp</a>
   </div>
 
-  <!-- Botones flotantes de escritorio -->
   <div class="floating-actions">
     <a class="float-btn float-whatsapp" href="https://wa.me/34600000000" target="_blank" rel="noopener" aria-label="WhatsApp">WA</a>
     <button class="float-btn float-top" id="backToTop" aria-label="Volver arriba">Arriba</button>
   </div>
 
   <script>
-    /*
-      CONFIGURACIÓN
-      Cambia aquí el teléfono ficticio por el número real.
-      Usa el prefijo internacional y solo dígitos.
-    */
     const WHATSAPP_NUMBER = "34600000000";
 
-    /*
-      CONFIGURACIÓN DE HORARIO DE EJEMPLO
-      0 = domingo, 1 = lunes ... 6 = sábado
-    */
     const exampleSchedule = {
       0:[["12:00","22:00"]],
       1:[],
@@ -1342,7 +1272,6 @@
       6:[["12:00","23:00"]]
     };
 
-    /* Menú móvil */
     const menuToggle = document.getElementById("menuToggle");
     const navLinks = document.getElementById("navLinks");
 
@@ -1360,23 +1289,15 @@
       });
     });
 
-    /* Pestañas de la carta */
     document.querySelectorAll(".tab-button").forEach(button => {
       button.addEventListener("click", () => {
-        document.querySelectorAll(".tab-button").forEach(tab => {
-          tab.classList.remove("active");
-        });
-
-        document.querySelectorAll(".menu-panel").forEach(panel => {
-          panel.classList.remove("active");
-        });
-
+        document.querySelectorAll(".tab-button").forEach(tab => tab.classList.remove("active"));
+        document.querySelectorAll(".menu-panel").forEach(panel => panel.classList.remove("active"));
         button.classList.add("active");
         document.getElementById("panel-" + button.dataset.tab).classList.add("active");
       });
     });
 
-    /* Aparición al hacer scroll */
     const revealObserver = new IntersectionObserver((entries, observer) => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
@@ -1386,11 +1307,8 @@
       });
     }, { threshold:.12 });
 
-    document.querySelectorAll(".reveal").forEach(element => {
-      revealObserver.observe(element);
-    });
+    document.querySelectorAll(".reveal").forEach(element => revealObserver.observe(element));
 
-    /* Indicador abierto/cerrado */
     function updateOpenStatus() {
       const now = new Date();
       const slots = exampleSchedule[now.getDay()] || [];
@@ -1414,13 +1332,11 @@
     updateOpenStatus();
     setInterval(updateOpenStatus,60000);
 
-    /* Fecha mínima del formulario */
     const dateInput = document.getElementById("bookingDate");
     const today = new Date();
     dateInput.min =
       `${today.getFullYear()}-${String(today.getMonth()+1).padStart(2,"0")}-${String(today.getDate()).padStart(2,"0")}`;
 
-    /* Enviar reserva por WhatsApp */
     document.getElementById("bookingForm").addEventListener("submit", event => {
       event.preventDefault();
 
@@ -1438,147 +1354,91 @@
       );
     });
 
-    /* Volver arriba */
     document.getElementById("backToTop").addEventListener("click", () => {
       window.scrollTo({ top:0, behavior:"smooth" });
     });
 
-    /* Traducción principal al inglés */
     const translations = {
       en:{
-        navDaily:"Daily menu",
-        navMenu:"Menu",
-        navTerrace:"Terrace",
-        navStory:"Story",
-        navBook:"Reservations",
-        navLocation:"Location",
-        navReserve:"Book",
-
-        heroEyebrow:"Toledo · Castilla-La Mancha",
-        heroTitleA:"Flavours of",
-        heroTitleB:"La Mancha",
-        heroTitleC:"with history",
+        navDaily:"Daily menu", navMenu:"Menu", navTerrace:"Terrace",
+        navStory:"Story", navBook:"Reservations", navLocation:"Location",
+        navReserve:"Book", heroEyebrow:"Toledo · Castilla-La Mancha",
+        heroTitleA:"Flavours of", heroTitleB:"La Mancha", heroTitleC:"with history",
         heroText:"Flavours of La Mancha within the walls of Toledo. Traditional cuisine and local produce.",
-        heroReserve:"Book a table",
-        heroMenu:"View menu",
+        heroReserve:"Book a table", heroMenu:"View menu",
         heroNote:"Beside the historic Puerta del Cambrón",
         phHero:"Photo: signature dish or Puerta del Cambrón façade",
-        locationLabel:"Our location",
-
-        statusChecking:"Checking hours",
-        statusExample:"Example hours",
-        localFood:"Local produce",
-        localFoodSub:"Regional tradition",
-        terraceFact:"Terrace",
-        terraceFactSub:"Beside the walls",
-        counterLabel:"reviews · example figure",
-
-        dailyEyebrow:"A new occasion every day",
-        dailyTitle:"Daily menu",
-        firstCourses:"Starters · choose one",
-        secondCourses:"Mains · choose one",
-        dessert:"Dessert",
-        dailyFirst:"Manchego pisto with egg · Manchego gazpacho",
+        locationLabel:"Our location", statusChecking:"Checking hours",
+        statusExample:"Example hours", localFood:"Local produce",
+        localFoodSub:"Regional tradition", terraceFact:"Terrace",
+        terraceFactSub:"Beside the walls", counterLabel:"reviews · example figure",
+        dailyEyebrow:"A new occasion every day", dailyTitle:"Daily menu",
+        firstCourses:"Starters · choose one", secondCourses:"Mains · choose one",
+        dessert:"Dessert", dailyFirst:"Manchego pisto with egg · Manchego gazpacho",
         dailySecond:"Braised cheeks · Cod with tomato",
         dailyDessert:"Homemade dessert or seasonal fruit",
         dailyDisclaimer:"Sample menu. Dishes and price pending confirmation.",
-        phDaily:"Photo: daily menu tray",
-
-        menuEyebrow:"Tradition to share",
+        phDaily:"Photo: daily menu tray", menuEyebrow:"Tradition to share",
         menuTitle:"A menu with roots",
         menuIntro:"A selection of sample dishes inspired by Manchego cuisine.",
-        tabStarters:"Starters",
-        tabMeats:"Meat",
-        tabRegional:"Manchego dishes",
-        tabDesserts:"Desserts",
-        tabDrinks:"Drinks",
-
+        tabStarters:"Starters", tabMeats:"Meat",
+        tabRegional:"Manchego dishes", tabDesserts:"Desserts", tabDrinks:"Drinks",
         dishCheese:"Manchego cheese",
         descCheese:"A selection of regional cheese, served to share.",
         dishPisto:"Manchego pisto",
         descPisto:"Seasonal vegetables cooked in a traditional style.",
-        dishGazpacho:"Manchego gazpacho",
-        descGazpacho:"A traditional spoon dish.",
-        dishOxtail:"Oxtail",
-        descOxtail:"Slow-cooked stew with homemade sauce.",
-        dishRoast:"Traditional roast",
-        descRoast:"Sample recipe with a seasonal side.",
-        dishCheeks:"Braised pork cheeks",
-        descCheeks:"Tender meat cooked slowly.",
-        dishMigas:"Manchego migas",
-        descMigas:"A popular recipe prepared in the house style.",
+        dishGazpacho:"Manchego gazpacho", descGazpacho:"A traditional spoon dish.",
+        dishOxtail:"Oxtail", descOxtail:"Slow-cooked stew with homemade sauce.",
+        dishRoast:"Traditional roast", descRoast:"Sample recipe with a seasonal side.",
+        dishCheeks:"Braised pork cheeks", descCheeks:"Tender meat cooked slowly.",
+        dishMigas:"Manchego migas", descMigas:"A popular recipe prepared in the house style.",
         dishMazapan:"Toledo marzipan",
         descMazapan:"Traditional sweet to finish the meal.",
-        dishSweet:"Homemade dessert",
-        descSweet:"Seasonal recipe. Pending confirmation.",
-        dishFruit:"Seasonal fruit",
-        descFruit:"A fresh option to finish the menu.",
-        dishWine:"Regional wines",
-        descWine:"Sample selection pending confirmation.",
+        dishSweet:"Homemade dessert", descSweet:"Seasonal recipe. Pending confirmation.",
+        dishFruit:"Seasonal fruit", descFruit:"A fresh option to finish the menu.",
+        dishWine:"Regional wines", descWine:"Sample selection pending confirmation.",
         dishDrinks:"Soft drinks and water",
         descDrinks:"Ask the restaurant about available options.",
-        dishCoffee:"Coffee and herbal tea",
-        descCoffee:"To enjoy after the meal.",
-        tagLocal:"Local produce",
-        tagGluten:"Gluten-free",
+        dishCoffee:"Coffee and herbal tea", descCoffee:"To enjoy after the meal.",
+        tagLocal:"Local produce", tagGluten:"Gluten-free",
         tagKids:"Suitable for children",
-
         terraceEyebrow:"A breath of fresh air",
         terraceTitle:"Dine beside the walls",
         terraceText:"Enjoy Manchego cuisine on our terrace beside Toledo's historic walls.",
         terraceNote:"A place to linger over dessert and savour Toledo.",
         phTerrace:"Photo: terrace with tables and views",
-
         storyEyebrow:"A corner with history",
         storyTitle:"Toledo is also savoured at the table",
         storyText:"Beside Puerta del Cambrón, traditional Manchego cuisine meets regional local produce.",
         storyNote:"Sample presentation text pending restaurant approval.",
-
-        reviewsEyebrow:"Words from our visitors",
-        reviewsTitle:"Reviews",
+        reviewsEyebrow:"Words from our visitors", reviewsTitle:"Reviews",
         reviewsIntro:"Sample cards. Replace with real reviews before publishing.",
         reviewExample:"Example review (replace with real Google reviews)",
         exampleReviewLabel:"Example text · no author",
-
         galleryEyebrow:"A glimpse of the restaurant",
         galleryTitle:"Moments to remember",
-
         bookingEyebrow:"Your table is waiting",
         bookingTitle:"Book your moment in Toledo",
         bookingText:"Complete the form to open WhatsApp with your reservation request.",
-        labelName:"Name",
-        labelDate:"Date",
-        labelTime:"Time",
-        labelPeople:"Guests",
-        choosePeople:"Select number of guests",
-        sendWhatsApp:"Request by WhatsApp",
+        labelName:"Name", labelDate:"Date", labelTime:"Time", labelPeople:"Guests",
+        choosePeople:"Select number of guests", sendWhatsApp:"Request by WhatsApp",
         bookingDisclaimer:"Example phone number. Replace before publishing.",
-
         locationEyebrow:"Come and visit us",
         locationTitle:"In the heart of historic Toledo",
-        addressLabel:"Address",
-        hoursLabel:"Example opening hours",
+        addressLabel:"Address", hoursLabel:"Example opening hours",
         hoursExample:"Monday to Sunday · hours to confirm",
-        openLabel:"Current status",
-        directions:"Get directions",
-        bookNow:"Book a table",
-        phMap:"Photo: map or restaurant entrance",
-
-        faqEyebrow:"Plan your visit",
-        faqTitle:"Frequently asked questions",
+        openLabel:"Current status", directions:"Get directions",
+        bookNow:"Book a table", phMap:"Photo: map or restaurant entrance",
+        faqEyebrow:"Plan your visit", faqTitle:"Frequently asked questions",
         faqGlutenQ:"Are there gluten-free options?",
         faqGlutenA:"Please confirm directly with the restaurant and mention allergies before ordering.",
         faqKidsQ:"Are children welcome?",
         faqKidsA:"Please ask the restaurant about family options and special requirements.",
         faqTerraceQ:"Can I reserve the terrace?",
         faqTerraceA:"Availability may vary. Add your preference to the request.",
-
-        qrEyebrow:"The menu, one scan away",
-        qrTitle:"Digital menu",
-        qrText:"Sample space for the final menu QR code.",
-        qrLabel:"Menu QR",
-        footerDemo:"Demo website created as an example",
-        call:"Call"
+        qrEyebrow:"The menu, one scan away", qrTitle:"Digital menu",
+        qrText:"Sample space for the final menu QR code.", qrLabel:"Menu QR",
+        footerDemo:"Demo website created as an example", call:"Call"
       }
     };
 
@@ -1610,9 +1470,7 @@
     }
 
     document.querySelectorAll("[data-lang]").forEach(button => {
-      button.addEventListener("click", () => {
-        setLanguage(button.dataset.lang);
-      });
+      button.addEventListener("click", () => setLanguage(button.dataset.lang));
     });
   </script>
 </body>
